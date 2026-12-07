@@ -1,4 +1,7 @@
 // Site navigation: disclosure menus that work with mouse, touch and keyboard.
+// data-menu-toggle="dropdown": desktop dropdowns (one open at a time, close on outside click/focus)
+// data-menu-toggle="mobile":   the mobile menu panel
+// data-menu-toggle="submenu":  mobile accordions (independent, so the list never shifts under a tap)
 (function () {
     var toggles = Array.prototype.slice.call(document.querySelectorAll('[data-menu-toggle]'));
 
