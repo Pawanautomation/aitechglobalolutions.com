@@ -1,0 +1,9 @@
+{
+  "name": "aitechglobalolutions-site",
+  "private": true,
+  "scripts": {
+    "sync": "python tools/sync-layout.py",
+    "css": "npx -y tailwindcss@3.4.17 -i src/input.css -o assets/css/styles.css --minify",
+    "build": "npm run sync && npm run css"
+  }
+}

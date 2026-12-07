@@ -1,0 +1,86 @@
+/* Source for assets/css/styles.css. Rebuild with: npm run build (see README.md) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    /* Anchored sections land below the fixed header */
+    html { scroll-padding-top: 7rem; }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html { scroll-behavior: smooth; }
+    }
+
+    /* Clear, consistent keyboard focus everywhere */
+    :focus-visible {
+        outline: 3px solid #1d4ed8;
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .skip-link {
+        @apply sr-only;
+    }
+    .skip-link:focus {
+        @apply not-sr-only fixed top-2 left-2 z-[60] bg-white text-blue-800 font-medium px-4 py-2 rounded shadow-lg;
+    }
+
+    .nav-link {
+        @apply text-gray-800 hover:text-gray-600 transition-colors duration-200 relative;
+    }
+    .nav-link::after {
+        content: '';
+        @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-black transition-all duration-300;
+    }
+    .nav-link:hover::after,
+    .nav-link[aria-current="page"]::after,
+    .nav-link[aria-expanded="true"]::after {
+        @apply w-full;
+    }
+
+    .dropdown-link {
+        @apply block px-4 py-2 text-gray-800 hover:bg-gray-100;
+    }
+    .dropdown-link[aria-current="page"],
+    .mobile-link[aria-current="page"] {
+        @apply text-blue-800 font-semibold;
+    }
+
+    .mobile-link {
+        @apply block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded;
+    }
+
+    .btn-outline {
+        @apply border-2 border-black px-6 py-2 rounded-full hover:bg-black hover:text-white transition;
+    }
+
+    .btn-primary {
+        @apply inline-block bg-blue-700 text-white font-medium px-8 py-3 rounded-full hover:bg-blue-800 transition-colors;
+    }
+
+    .footer-link {
+        @apply text-gray-300 hover:text-white underline-offset-4 hover:underline;
+    }
+
+    /* Shared page helpers used by the inner pages */
+    .container-custom {
+        @apply container mx-auto px-6;
+    }
+    .section-padding {
+        @apply py-20;
+    }
+    .custom-gradient {
+        @apply bg-gradient-to-r from-blue-700 to-blue-900;
+    }
+}
+
+/* Respect the visitor's reduced-motion setting */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

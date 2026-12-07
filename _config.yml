@@ -1,3 +1,8 @@
-# Create _config.yml
-echo "url: https://aitechglobalolutions.com
-enforce_ssl: aitechglobalolutions.com" > _config.yml
+url: "https://aitechglobalolutions.com"
+exclude:
+  - src
+  - partials
+  - tools
+  - package.json
+  - tailwind.config.js
+  - README.md
