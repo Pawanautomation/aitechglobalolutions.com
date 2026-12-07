@@ -16,5 +16,5 @@ This copies the shared layout into every page and compiles `assets/css/styles.cs
 Needs Node.js and Python. Commit the results.
 
 ## Contact form
-`contact.html` posts to Web3Forms. Replace `YOUR_WEB3FORMS_ACCESS_KEY` with the key from
-web3forms.com; messages then go to the inbox that created the key.
+`contact.html` posts to Web3Forms using the public access key in the hidden `access_key` field.
+Messages go to the inbox that owns the key; manage it at https://app.web3forms.com.
