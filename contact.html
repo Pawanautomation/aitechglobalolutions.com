@@ -34,7 +34,14 @@
                 <!-- Contact Form -->
                 <div class="bg-white p-8 rounded-lg shadow-lg">
                     <h2 class="text-2xl font-semibold mb-6">Get in Touch</h2>
-                    <form id="contact-form" class="space-y-6">
+                    <!-- Messages are delivered by Web3Forms to the inbox tied to the access key.
+                         The destination address is never written in this page. -->
+                    <form id="contact-form" class="space-y-6" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                        <input type="hidden" name="subject" value="New enquiry from aitechglobalolutions.com">
+                        <input type="hidden" name="from_name" value="AI Tech Global Solutions website">
+                        <!-- Spam trap: hidden from people, bots fill it in -->
+                        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
                         <div>
                             <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
                             <input type="text" id="name" name="name" required 
@@ -50,7 +57,8 @@
                             <textarea id="message" name="message" rows="4" required 
                                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
                         </div>
-                        <button type="submit" class="btn-primary w-full">Send Message</button>
+                        <button type="submit" class="w-full bg-blue-600 text-white font-medium px-6 py-3 rounded-full hover:bg-blue-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 disabled:opacity-60 transition-colors">Send Message</button>
+                        <p id="form-status" class="text-sm" role="status" aria-live="polite"></p>
                     </form>
                 </div>
 
@@ -87,5 +95,41 @@
     </section>
 
     <script src="/assets/js/main.js"></script>
+    <script>
+        // Send without leaving the page. Without JavaScript the form still posts normally.
+        (function () {
+            var form = document.getElementById('contact-form');
+            var status = document.getElementById('form-status');
+            var button = form.querySelector('button[type="submit"]');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                button.disabled = true;
+                status.className = 'text-sm text-gray-600';
+                status.textContent = 'Sending…';
+
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(form)
+                })
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+                    if (data.success) {
+                        form.reset();
+                        status.className = 'text-sm text-green-700';
+                        status.textContent = 'Thank you. Your message has been sent and we will be in touch soon.';
+                    } else {
+                        throw new Error(data.message || 'Send failed');
+                    }
+                })
+                .catch(function () {
+                    status.className = 'text-sm text-red-700';
+                    status.textContent = 'Sorry, your message could not be sent. Please try again later.';
+                })
+                .finally(function () { button.disabled = false; });
+            });
+        })();
+    </script>
 </body>
 </html>
