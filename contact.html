@@ -231,21 +231,26 @@
                     headers: { 'Accept': 'application/json' },
                     body: new FormData(form)
                 })
-                .then(function (res) { return res.json(); })
-                .then(function (data) {
-                    if (data.success) {
+                .then(function (res) {
+                    return res.json().then(function (data) { return { data: data }; }, function () { return { network: true }; });
+                }, function () { return { network: true }; })
+                .then(function (result) {
+                    if (result.network) {
+                        // The in-page request was blocked (e.g. a security check). Fall back to a normal
+                        // form post: Web3Forms shows its own confirmation page.
+                        HTMLFormElement.prototype.submit.call(form);
+                        return;
+                    }
+                    if (result.data && result.data.success) {
                         form.reset();
                         status.className = 'text-sm text-green-700';
                         status.textContent = 'Thank you. Your message has been sent and we will be in touch soon.';
                     } else {
-                        throw new Error(data.message || 'Send failed');
+                        status.className = 'text-sm text-red-700';
+                        status.textContent = 'Sorry, your message could not be sent. Please try again later.';
                     }
-                })
-                .catch(function () {
-                    status.className = 'text-sm text-red-700';
-                    status.textContent = 'Sorry, your message could not be sent. Please try again later.';
-                })
-                .finally(function () { button.disabled = false; });
+                    button.disabled = false;
+                });
             });
         })();
     </script>
